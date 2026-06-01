@@ -1,6 +1,5 @@
 package com.gear.bookmarker.api;
 
-import com.gear.bookmarker.domain.Bookmark;
 import com.gear.bookmarker.domain.BookmarkService;
 import com.gear.bookmarker.domain.BookmarksDTO;
 import lombok.RequiredArgsConstructor;
@@ -9,7 +8,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/bookmarks")
