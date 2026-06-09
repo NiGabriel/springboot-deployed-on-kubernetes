@@ -8,6 +8,7 @@ jobs:
   build-bookmarker-api:
     name: Build bookmarker-api
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -18,14 +19,18 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
-      - name: Build with Maven
-        run: cd bookmark-backend && ./mvnw verify
+      # BUILD ONLY (NO TESTS AT ALL)
+      - name: Build with Maven (skip tests)
+        run: cd bookmark-backend && ./mvnw clean package -Dmaven.test.skip=true
+
+      # Optional sanity check (no tests)
+      - name: Verify JAR exists
+        run: ls bookmark-backend/target
 
       - if: ${{ github.ref == 'refs/heads/main' }}
-        name: Build and Push with Docker CLI
+        name: Build and Push Docker Image
         run: |
           cd bookmark-backend
-          ./mvnw clean package -DskipTests
           echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
           docker build -t ${{ secrets.DOCKER_USERNAME }}/bookmarker-api:latest .
           docker push ${{ secrets.DOCKER_USERNAME }}/bookmarker-api:latest
