@@ -9,4 +9,12 @@ public interface BookmarkRepository extends JpaRepository<Bookmark, Long> {
 
     @Query("SELECT new com.gear.bookmarker.domain.BookmarkDTO(b.id, b.title, b.url, b.createdAt) from Bookmark b")
     Page<BookmarkDTO> findBookmarks(Pageable pageable);
+
+    @Query("""
+            SELECT new com.gear.bookmarker.domain.BookmarkDTO(b.id, b.title, b.url, b.createdAt) from Bookmark b 
+            where lower(b.title) like lower(concat('%', :query, '%')) 
+            """)
+    Page<BookmarkDTO> searchBookmarks(String query, Pageable pageable);
+
+    Page<BookmarkDTO> findByTitleContainsIgnoreCase(String query, Pageable pageable);
 }
